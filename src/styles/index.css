@@ -1,0 +1,110 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap");
+@import "./animations.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  a,
+  a:hover,
+  a:focus,
+  a:visited,
+  button {
+    text-decoration: none;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    text-decoration: none;
+  }
+}
+
+/* Force no underline on all interactive elements */
+a, button, .btn-section, .btn-link-cta, .btn-primary-cta, .btn-ghost {
+  text-decoration: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-slate-950 text-slate-50 font-sans;
+}
+
+.glass-card {
+  @apply bg-slate-900/70 backdrop-blur-xl border border-slate-700/60 shadow-soft rounded-2xl;
+}
+
+.section-padding {
+  @apply py-16 md:py-24;
+}
+
+/* Prevent accordion from hiding content */
+.accordion.accordion-dark {
+  overflow: visible;
+}
+
+.container-default {
+  @apply mx-auto max-w-6xl w-full px-4 sm:px-6 lg:px-8;
+}
+
+/* Buttons: no underline, smooth animation */
+.btn-primary-cta {
+  @apply inline-flex items-center justify-center rounded-full bg-brand-500 px-6 py-3 text-sm font-semibold text-slate-950 no-underline shadow-soft transition-all duration-300 hover:bg-brand-600 hover:scale-[1.03] hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/80 active:scale-[0.98];
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.15), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+}
+.btn-primary-cta:hover::after {
+  transform: translateX(100%);
+}
+
+.btn-ghost {
+  @apply relative inline-flex items-center justify-center rounded-full border border-slate-600/80 bg-slate-900/60 px-5 py-2.5 text-sm font-medium text-slate-100 no-underline transition-all duration-300 hover:border-brand-500/80 hover:text-slate-50 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50;
+}
+
+/* Link-style CTA: no underline */
+.btn-link-cta {
+  @apply inline-flex items-center gap-1.5 text-sm font-medium no-underline transition-colors;
+  color: #fbbf24;
+}
+.btn-link-cta:hover {
+  color: #fcd34d;
+}
+
+/* Why Choose Us: title (no underline) */
+.why-choose-title {
+  @apply relative inline-block no-underline;
+}
+
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.nav-blur {
+  @apply bg-slate-950/80 backdrop-blur-lg border-b border-slate-800/60;
+}
+
+.hero-pattern::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.02) 0%, transparent 50%);
+  pointer-events: none;
+}
+
