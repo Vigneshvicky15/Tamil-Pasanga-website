@@ -1,0 +1,13 @@
+import { Router } from "express";
+import { body } from "express-validator";
+import { createEnquiry, deleteEnquiry, getEnquiry, listEnquiries, updateEnquiry } from "../controllers/enquiryController.js";
+import { protect, adminOnly } from "../middleware/authMiddleware.js";
+import { validateRequest } from "../utils/validateRequest.js";
+const router = Router();
+const fields = [body("name").trim().isLength({ min: 2, max: 100 }), body("phone").trim().isMobilePhone("any"), body("email").isEmail().normalizeEmail(), body("fromLocation").trim().notEmpty(), body("toLocation").trim().notEmpty(), body("movingDate").trim().notEmpty(), body("serviceType").trim().notEmpty()];
+router.post("/", fields, validateRequest, createEnquiry);
+router.get("/", protect, adminOnly, listEnquiries);
+router.get("/:id", protect, adminOnly, getEnquiry);
+router.put("/:id", protect, adminOnly, updateEnquiry);
+router.delete("/:id", protect, adminOnly, deleteEnquiry);
+export default router;

@@ -1,0 +1,31 @@
+import "dotenv/config";
+import express from "express";
+import cors from "cors";
+import helmet from "helmet";
+import morgan from "morgan";
+import rateLimit from "express-rate-limit";
+import mongoSanitize from "express-mongo-sanitize";
+import { connectDB } from "./config/db.js";
+import { ensureAdmin } from "./controllers/authController.js";
+import authRoutes from "./routes/authRoutes.js";
+import enquiryRoutes from "./routes/enquiryRoutes.js";
+import contactRoutes from "./routes/contactRoutes.js";
+import { errorHandler, notFound } from "./middleware/errorMiddleware.js";
+
+const app = express();
+app.set("trust proxy", 1);
+app.use(helmet());
+app.use(cors({ origin: process.env.CLIENT_URL?.split(",").map((value) => value.trim()) || "http://localhost:5173" }));
+app.use(express.json({ limit: "20kb" }));
+app.use(mongoSanitize());
+app.use(morgan("combined"));
+app.use("/api", rateLimit({ windowMs: 15 * 60 * 1000, limit: 300, standardHeaders: true }));
+app.get("/api/health", (req, res) => res.json({ success: true, message: "API is healthy" }));
+app.use("/api/auth", authRoutes);
+app.use("/api/enquiries", enquiryRoutes);
+app.use("/api/contact", contactRoutes);
+app.use(notFound);
+app.use(errorHandler);
+
+const port = process.env.PORT || 5000;
+connectDB().then(ensureAdmin).then(() => app.listen(port, () => console.log(`API listening on ${port}`))).catch((error) => { console.error("Startup failed:", error.message); process.exit(1); });
